@@ -1,0 +1,79 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "mygames"
+version = "0.1.0"
+description = "Interactive experience and game prototyping tools"
+authors = [
+  { name = "Sean Stafford" },
+]
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+requires-python = ">=3.9"
+
+dependencies = [
+    # Game engines
+    "pygame>=2.5.0",
+    "arcade>=2.6.0",
+
+    # Core scientific (for simulations, physics)
+    "numpy>=1.21.0",
+    "scipy>=1.7.0",
+
+    # Visualization / UI
+    "matplotlib>=3.5.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "tqdm>=4.65.0",
+
+    # Dev tools
+    "ruff>=0.1.0",
+    "ipykernel>=6.25.0",
+    "jupyterlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "pyodide-py>=0.24.0",
+]
+
+[tool.ruff]
+exclude = [
+    ".cache",
+    ".git",
+    ".ipynb_checkpoints",
+    ".ruff_cache",
+    ".venv",
+    ".vscode",
+    "__pycache__",
+    "build",
+    "data",
+    "dist",
+    "notebooks",
+    "outs",
+    "venv",
+]
+line-length = 100
+indent-width = 4
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731", "E501", "W605"]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
